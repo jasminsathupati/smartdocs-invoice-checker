@@ -1,104 +1,161 @@
+# The Invoice That Almost Got Paid: Jasmine Sathupati
 
-# The Invoice That Almost Got Paid
+## The problem, in my words
 
-**Candidate:** Jasmine Sathupati  
-**Challenge:** SmartDocs Associate Developer — Early Careers
+A city council accounts team receives many supplier invoices as PDFs and scanned documents. Manually entering invoice details into a payment system can lead to mistakes, including duplicate payments.
 
-## 1. Problem Statement
+I built a small web application that uses AI to extract invoice information into structured fields. It helps a clerk review the extracted information and identify invoices that require further attention before approval.
 
-The council receives supplier invoices in PDF and scanned formats. Staff manually enter invoice details, which can lead to errors and duplicate payments.
+The application is designed to support human review, not to make automatic payment decisions.
 
-This prototype helps staff review invoice information, validate totals, identify possible duplicates, and flag invoices that need human review.
+## Questions I asked (and the answers), and questions I'd still ask
 
-## 2. Questions and Assumptions
+### Questions I would ask the council
 
-Questions and assumptions are documented in [questions-and-assumptions.md](./questions-and-assumptions.md).
+- Which invoice formats and file types do suppliers commonly submit?
+- Which fields are mandatory before an invoice can be reviewed?
+- How should duplicate invoices be identified?
+- Should invoice totals be checked against line items, taxes, and purchase orders?
+- What level of mismatch should trigger a warning?
+- Who is responsible for approving an invoice?
+- Should invoice records be stored, and for how long?
+- What security and privacy requirements apply to supplier invoices?
 
-Key assumptions:
-- Invoice files may be PDF, JPG, JPEG, or PNG.
-- Required invoice details include vendor name, invoice number, dates, line items, and total.
-- Invoices with missing fields, mismatched totals, or possible duplicates require human review.
-- The application does not authorize or process payments.
+### Questions still to ask
 
-## 3. What I Built
+These questions would need clarification from the council before deploying the tool in a real payment workflow.
 
-A React web application with the following features:
+## Assumptions I made
 
-- Invoice file upload interface.
-- Editable invoice details.
-- Line-item total calculation.
-- Invoice total mismatch validation.
-- Required-field validation.
+- The application accepts PDF, JPG, JPEG, and PNG invoice files.
+- The application extracts vendor name, invoice number, invoice dates, line items, and total amount.
+- Extracted information may contain errors and must be reviewed by a human.
+- Missing required information and total mismatches should trigger warnings.
+- Duplicate detection is based on vendor and invoice number within the current application session.
+- The prototype does not connect to a real payment system or initiate payments.
+- Further testing is needed to assess extraction accuracy across different invoice formats.
+
+## What I built and how to run it
+
+### What I built
+
+SmartDocs Invoice Checker is a web application with:
+
+- Invoice file upload.
+- Gemini AI-based invoice data extraction.
+- Editable extracted invoice details.
+- Line-item total calculation and validation.
+- Missing-field validation.
 - Duplicate invoice detection within the current session.
-- Human-review warnings.
+- Human-review warnings for validation issues.
 
-**Current limitations:** Invoice extraction uses the Gemini AI API, but accuracy may vary across invoice formats and requires human verification. Duplicate detection is limited to the current application session. The application does not make automatic payment decisions.
+### Tech stack
 
-## 4. Technology Stack
-
-- React
-- JavaScript
-- Vite
-- CSS
-- Node.js and npm
-
-## 5. How to Run Locally
+- Frontend: React, JavaScript, Vite, CSS
+- Backend: Node.js, Express
+- File upload: Multer
+- AI extraction: Google Gemini API
 
 ### Prerequisites
-- Node.js
-- npm
+
+- Node.js and npm
+- A Google Gemini API key
 
 ### Setup
 
-```bash
-npm install
-npm run dev
-```
+1. Clone the repository:
 
-Open the local URL displayed in the terminal (typically `http://localhost:5173`).
+   ```bash
+   git clone https://github.com/jasminsathupati/smartdocs-invoice-checker.git
+   cd smartdocs-invoice-checker
+   ```
 
-## 6. How I Checked the Application
+2. Install frontend dependencies:
 
-Manual tests were performed for:
-- Valid invoice
-- Invoice total mismatch
-- Duplicate invoice
-- Missing invoice number
+   ```bash
+   npm install
+   ```
 
-Detailed results are available in [verification-log.md](./verification-log.md).
+3. Install backend dependencies:
 
-## 7. Responsible Use of AI
+   ```bash
+   npm install express multer dotenv cors
+   ```
 
-AI tools were used to assist with:
-- Understanding the challenge requirements.
-- Generating and refining application code.
-- Improving UI readability.
-- Preparing documentation.
-- Designing test scenarios.
+4. Create a `.env` file in the project root and add:
 
-I reviewed the application behavior and manually tested the validation features.
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key
+   ```
 
-## 8. Known Limitations
+   Replace the placeholder with your own API key. Do not commit the `.env` file to GitHub.
 
-- Invoice extraction is simulated.
-- No actual OCR or AI model is integrated yet.
-- Duplicate detection is limited to the current browser session.
-- No database or persistent invoice storage.
-- No authentication or role-based approval workflow.
-- No payment processing.
-- Sample invoice data is used.
+5. Start the backend in a terminal:
 
-## 9. Future Improvements
+   ```bash
+   node server/index.js
+   ```
 
-- Integrate OCR or AI-based invoice extraction.
+   The backend runs at:
+
+   `http://localhost:3001`
+
+6. Start the frontend in a separate terminal:
+
+   ```bash
+   npm run dev
+   ```
+
+7. Open the local URL shown by Vite, usually:
+
+   `http://localhost:5173`
+
+## How I checked it works
+
+I manually tested the SmartDocs Invoice Checker through its web interface and documented the results in `verification-log.md`.
+
+The testing included:
+
+- A valid invoice with matching totals.
+- An invoice with a total mismatch.
+- Duplicate invoice detection.
+- Missing invoice number validation.
+- AI extraction from an existing sample PDF.
+- AI extraction from five additional sample invoices, including clean, multi-item, tax-inclusive, messy, and cluttered invoice layouts.
+
+I compared the extracted vendor names, invoice numbers, dates, line items, quantities, unit prices, and invoice totals against the original invoice documents.
+
+The six PDF extraction tests reviewed showed that Gemini extracted the visible invoice fields and values correctly. However, the application displayed total mismatch warnings for invoices where tax was included in the invoice total.
+
+I identified a validation limitation: the application compares the invoice total directly against the calculated line-item total without separately accounting for tax. An intentionally mismatched invoice also demonstrated that the application can flag a discrepancy but cannot determine its cause.
+
+These tests were performed manually and are preliminary. They do not establish production-level extraction accuracy across all invoice formats. Further testing with low-quality scans, different layouts, and additional edge cases is needed.
+
+The detailed test cases, results, and limitations are documented in `verification-log.md`.
+
+## How I used AI tools
+
+- **ChatGPT:** Assisted with understanding the challenge, generating and refining code, debugging, and preparing documentation.
+- **Google Gemini API:** Used in the application to extract structured invoice information from uploaded PDF and image files.
+- I manually tested the application and reviewed the extracted results and validation messages.
+
+AI-generated output is not assumed to be accurate. Human review is required before any approval decision.
+
+Additional details are provided in `AI-USE-DISCLOSURE.md`.
+
+## What I'd do next with more time
+
+- Test more invoices, including low-quality scans, handwritten fields, and different layouts.
+- Improve extraction accuracy and handling of uncertain fields.
 - Add persistent database storage.
-- Improve duplicate detection across stored invoices.
-- Add purchase order matching.
-- Implement authentication and approval workflows.
-- Deploy the application online.
+- Improve duplicate detection across previously processed invoices.
+- Add purchase-order matching and tax validation.
+- Add authentication and role-based access control.
+- Improve audit logging and secure handling of supplier information.
+- Deploy the application using free hosting if possible.
 
-## 10. Demo
+## Demo
 
-Live demo: To be added.
+Demo video: To be added.
 
-GitHub repository: To be added.
+GitHub repository: https://github.com/jasminsathupati/smartdocs-invoice-checker
