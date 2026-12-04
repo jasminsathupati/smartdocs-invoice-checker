@@ -153,9 +153,8 @@ Additional details are provided in `AI-USE-DISCLOSURE.md`.
 - Add authentication and role-based access control.
 - Improve audit logging and secure handling of supplier information.
 - Deploy the application using free hosting if possible.
-
 ## Demo
 
-Demo video: To be added.
+Demo video: [Watch the Smart Invoice Checker Demo](https://drive.google.com/file/d/1TxWJs28kguPQQiOJUi7Z7AP423fskvhQ/view?usp=sharing)
 
 GitHub repository: https://github.com/jasminsathupati/smartdocs-invoice-checker
