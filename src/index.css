@@ -1,0 +1,104 @@
+
+/* Global page styling */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3f6fb;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Header readability */
+
+header {
+  text-align: left;
+  padding: 28px 40px !important;
+}
+
+header h1 {
+  font-size: 32px !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+header p {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
+  color: #dbeafe !important;
+}
+
+/* Section headings */
+
+h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  color: #172554 !important;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  color: #172554 !important;
+}
+
+/* Paragraph text */
+
+p {
+  font-size: 15px;
+  color: #4b5563;
+}
+
+/* Input fields */
+
+input {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px !important;
+  color: #111827 !important;
+  background-color: #ffffff !important;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+/* Buttons */
+
+button {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px !important;
+  line-height: 1.5;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+/* Smaller screens */
+
+@media (max-width: 600px) {
+  header {
+    padding: 22px 20px !important;
+  }
+
+  header h1 {
+    font-size: 25px !important;
+  }
+}

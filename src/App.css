@@ -1,0 +1,61 @@
+
+/* Remove the default Vite layout restrictions */
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* Center the dashboard properly */
+
+main {
+  width: calc(100% - 48px);
+  max-width: 1100px !important;
+  margin: 32px auto !important;
+  padding: 20px !important;
+}
+
+/* Make dashboard cards comfortable to read */
+
+main > div {
+  width: 100%;
+  padding: 28px !important;
+  margin-bottom: 24px;
+}
+
+/* Clear section headings */
+
+h2 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #172554 !important;
+}
+
+h3 {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #172554 !important;
+}
+
+/* Improve form labels */
+
+label {
+  font-size: 15px !important;
+  color: #374151 !important;
+}
+
+/* Keep the page responsive */
+
+@media (max-width: 600px) {
+  main {
+    width: calc(100% - 16px);
+    padding: 8px !important;
+  }
+
+  main > div {
+    padding: 16px !important;
+  }
+}
